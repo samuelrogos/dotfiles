@@ -1,4 +1,7 @@
 require("keybinds")
+require("env")
+require("look")
+require("monitors")
 
 
 -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --

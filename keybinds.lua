@@ -2,6 +2,13 @@ local mainMod  = "SUPER"
 local terminal = "kitty"
 local launcher = "fuzzel"        -- or rofi / wofi
 local browser  = "app.zen_browser.zen"
+
+
+hl.config({
+    binds = {
+        scroll_event_delay = 0,
+    },
+})
  
 ---------------------------
 ---- APPS & SESSION    ----
@@ -47,3 +54,8 @@ end
 -- Scroll through workspaces with SUPER + mouse wheel
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
+
+-- Music controls
+hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
+hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"),       { locked = true })
+hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
