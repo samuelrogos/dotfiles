@@ -15,5 +15,8 @@ end)
 
 -- Wallpaper
 hl.on("hyprland.start", function()
-    hl.exec_cmd([[mpvpaper --auto-pause --auto-mode FULL -o "no-audio loop hwdec=auto" '*' /home/samuel/Videos/winterforest.mp4]])
+    local video = "/home/samuel/Videos/winterforest.mp4"
+    local opts  = [["no-audio loop hwdec=auto"]]
+    hl.exec_cmd("mpvpaper -o " .. opts .. " DP-1 " .. video)
+    hl.exec_cmd("mpvpaper -o " .. opts .. " DP-2 " .. video)
 end)
