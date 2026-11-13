@@ -71,3 +71,7 @@ hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_S
 -- Volume with SUPER + ALT + scroll (SUPER + scroll is already workspaces)
 hl.bind(mainMod .. " + ALT + mouse_up",   hl.dsp.exec_cmd("wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"))
 hl.bind(mainMod .. " + ALT + mouse_down", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"))
+
+-- Brightness: SUPER + CTRL + scroll
+hl.bind(mainMod .. " + CTRL + mouse_up",   hl.dsp.exec_cmd("~/.config/waybar/scripts/brightness.sh up"))
+hl.bind(mainMod .. " + CTRL + mouse_down", hl.dsp.exec_cmd("~/.config/waybar/scripts/brightness.sh down"))
