@@ -1,6 +1,6 @@
 local mainMod  = "SUPER"
 local terminal = "kitty"
-local launcher = "fuzzel"        -- or rofi / wofi
+local launcher = "fuzzel"
 local browser  = "app.zen_browser.zen"
 local code = "com.visualstudio.code"
 local files = "thunar"
@@ -25,7 +25,7 @@ hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
 hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" })) 
--- Focus (harrows)
+-- Focus (arrows)
 hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
 hl.bind(mainMod .. " + up",    hl.dsp.focus({ direction = "up" }))
@@ -45,7 +45,7 @@ hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 ---- WORKSPACES        ----
 ---------------------------
 for i = 1, 10 do
-    local key = i % 10   -- workspace 10 lives on the 0 key
+    local key = i % 10
     hl.bind(mainMod .. " + " .. key,             hl.dsp.focus({ workspace = i }))
     hl.bind(mainMod .. " + SHIFT + " .. key,     hl.dsp.window.move({ workspace = i }))
 end

@@ -70,7 +70,16 @@ hl.window_rule({
     size  = { 480, 270 },
     move  = "monitor_w-window_w-20 monitor_h-window_h-20",
 })
- 
+
+hl.window_rule({
+    match = {
+        class = "^(Thunar)$"
+    },
+    float = true,
+    center = true,
+    size = { 900, 600 } -- Adjust width and height in pixels to your liking
+})
+
 ---------------------------
 ---- PRIVACY           ----
 ---------------------------

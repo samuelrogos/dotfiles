@@ -26,7 +26,7 @@ hl.config({
  
     decoration = {
         rounding         = 12,
-        rounding_power   = 2,      -- 2 = circular corners, 4 = squircle
+        rounding_power   = 4,      -- 2 = circular corners, 4 = squircle
         active_opacity   = 1.0,
         inactive_opacity = 0.95,
  
@@ -39,7 +39,7 @@ hl.config({
  
         blur = {
             enabled  = true,
-            size     = 5,
+            size     = 2,
             passes   = 2,
             vibrancy = 0.1696,
         },

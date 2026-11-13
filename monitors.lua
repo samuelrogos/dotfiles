@@ -2,6 +2,7 @@ hl.monitor({
     output        = "DP-1",
     mode          = "2560x1440@280",
     position      = "0x0",
+    cm            = "wide",
     scale         = 1
 })
 
