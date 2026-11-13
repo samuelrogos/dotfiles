@@ -5,11 +5,10 @@ hl.monitor({
     scale         = 1
 })
 
--- Secondary: 1080p 120 Hz, to the right of the main one
 hl.monitor({
     output   = "DP-2",
     mode     = "1920x1080@120",
-    position = "2560x0",      -- main monitor's width, so it sits directly to the right
+    position = "2560x0",
     scale    = 1,
 })
 

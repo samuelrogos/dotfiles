@@ -2,19 +2,10 @@ local mainMod  = "SUPER"
 local terminal = "kitty"
 local launcher = "fuzzel"        -- or rofi / wofi
 local browser  = "app.zen_browser.zen"
+local code = "com.visualstudio.code"
 
 
-hl.config({
-    binds = {
-        scroll_event_delay = 0,
-    },
-    
-    input = {
-        repeat_rate  = 40,    -- repeats per second
-        repeat_delay = 250,   -- ms before repeating starts
-    },
-})
- 
+
 ---------------------------
 ---- APPS & SESSION    ----
 ---------------------------
@@ -22,6 +13,7 @@ hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + SPACE",      hl.dsp.exec_cmd(launcher))
 hl.bind(mainMod .. " + W",      hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + L",      hl.dsp.exec_cmd("hyprlock"))
+hl.bind(mainMod .. " + C",      hl.dsp.exec_cmd(code))
 hl.bind(mainMod .. " + SHIFT + X", hl.dsp.exit())
  
 ---------------------------
