@@ -1,8 +1,8 @@
-   hl.on("hyprland.start", function()
-       hl.exec_cmd("waybar")
-       hl.exec_cmd("mako")
-       hl.exec_cmd("hypridle")
-   end)
+hl.on("hyprland.start", function()
+    hl.exec_cmd("waybar")
+    hl.exec_cmd("mako")
+    hl.exec_cmd("hypridle")
+end)
 
    hl.on("hyprland.start", function()
     hl.exec_cmd("hyprctl setcursor Colloid-Dracula-cursors-dark 40")
