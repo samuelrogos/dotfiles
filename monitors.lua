@@ -1,10 +1,14 @@
 hl.monitor({
     output        = "DP-1",
     mode          = "2560x1440@280",
+    scale         = 'auto',
     position      = "0x0",
-    cm            = "wide",
     bitdepth      = 10,
-    scale         = 1
+    cm            = 'hdr',
+    sdr_max_luminance = 465,
+    sdr_min_luminance = 0.0002,
+    sdrbrightness = 1,
+    sdrsaturation = 1.0,
 })
 
 hl.monitor({
