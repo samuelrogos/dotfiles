@@ -3,6 +3,7 @@ local terminal = "kitty"
 local launcher = "fuzzel"        -- or rofi / wofi
 local browser  = "app.zen_browser.zen"
 local code = "com.visualstudio.code"
+local files = "thunar"
 
 
 
@@ -14,6 +15,7 @@ hl.bind(mainMod .. " + SPACE",      hl.dsp.exec_cmd(launcher))
 hl.bind(mainMod .. " + W",      hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + L",      hl.dsp.exec_cmd("hyprlock"))
 hl.bind(mainMod .. " + C",      hl.dsp.exec_cmd(code))
+hl.bind(mainMod .. " + E",      hl.dsp.exec_cmd(files))
 hl.bind(mainMod .. " + SHIFT + X", hl.dsp.exit())
  
 ---------------------------

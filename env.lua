@@ -8,9 +8,10 @@ hl.env("XDG_SESSION_DESKTOP", "Hyprland")
 ---------------------------
 ---- CURSOR            ----
 ---------------------------
-hl.env("XCURSOR_THEME",   "Bibata-Modern-Classic")   -- change to your cursor theme
-hl.env("XCURSOR_SIZE",    "24")
-hl.env("HYPRCURSOR_SIZE", "24")
+hl.env("XCURSOR_THEME",    "Colloid-Dracula-cursors-dark")
+hl.env("XCURSOR_SIZE",     "40")
+hl.env("HYPRCURSOR_THEME", "Colloid-Dracula-cursors-dark")
+hl.env("HYPRCURSOR_SIZE",  "40")
  
 ---------------------------
 ---- TOOLKITS          ----
