@@ -4,7 +4,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("hypridle")
 end)
 
-   hl.on("hyprland.start", function()
+hl.on("hyprland.start", function()
     hl.exec_cmd("hyprctl setcursor Colloid-Dracula-cursors-dark 40")
     hl.exec_cmd("gsettings set org.gnome.desktop.interface cursor-theme 'Colloid-Dracula-cursors-dark'")
     hl.exec_cmd("gsettings set org.gnome.desktop.interface cursor-size 40")
