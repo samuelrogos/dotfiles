@@ -20,7 +20,7 @@ hl.config({
             inactive_border = c.surface,
         },
  
-        resize_on_border = true,    -- drag borders and gaps to resize
+        resize_on_border = false,    -- drag borders and gaps to resize
         allow_tearing    = false,
     },
  

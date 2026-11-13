@@ -3,6 +3,7 @@ hl.monitor({
     mode          = "2560x1440@280",
     position      = "0x0",
     cm            = "wide",
+    bitdepth      = 10,
     scale         = 1
 })
 
