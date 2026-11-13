@@ -11,5 +11,5 @@ hl.on("hyprland.start", function()
 end)
 
 hl.on("hyprland.start", function()
-    hl.exec_cmd('mpvpaper --auto-pause --auto-mode FULL -o "no-audio loop hwdec=auto" '*' /home/samuel/Videos/winterforest.mp4')
+    hl.exec_cmd([[mpvpaper --auto-pause --auto-mode FULL -o "no-audio loop hwdec=auto" '*' /home/samuel/Videos/winterforest.mp4]])
 end)
