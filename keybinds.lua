@@ -11,7 +11,6 @@ local files = "thunar"
 ---- APPS & SESSION    ----
 ---------------------------
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(terminal))
-hl.bind(mainMod .. " + SPACE",      hl.dsp.exec_cmd(launcher))
 hl.bind(mainMod .. " + W",      hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + L",      hl.dsp.exec_cmd("hyprlock"))
 hl.bind(mainMod .. " + C",      hl.dsp.exec_cmd(code))
@@ -77,3 +76,46 @@ hl.bind(mainMod .. " + ALT + mouse_down", hl.dsp.exec_cmd("wpctl set-volume @DEF
 -- Brightness: SUPER + CTRL + scroll
 hl.bind(mainMod .. " + CTRL + mouse_up",   hl.dsp.exec_cmd("~/.config/waybar/scripts/brightness.sh up"))
 hl.bind(mainMod .. " + CTRL + mouse_down", hl.dsp.exec_cmd("~/.config/waybar/scripts/brightness.sh down"))
+
+-- Tap Super (under 0.5 s) to toggle fuzzel; holding it longer does nothing
+local tapToken = 0
+local heldLong = false
+
+-- Tap Super alone to toggle fuzzel.
+-- Nothing happens if Super is held > 0.5 s, or if another key was pressed while it was down.
+local tapToken  = 0
+local superDown = false
+local heldLong  = false
+local comboUsed = false
+
+-- The Super keys themselves must not count as "another key"
+-- (XKB codes 133/134; 125/126 included in case raw evdev codes are reported)
+local superKeys = { [133] = true, [134] = true, [125] = true, [126] = true }
+
+hl.on("input.keyboard.key", function(keycode, _, state)
+    -- hl.notification.create({ text = "key " .. keycode, timeout = 2000, icon = "ok" })  -- debug
+    if state == 1 and superDown and not superKeys[keycode] then
+        comboUsed = true
+    end
+end)
+
+-- Super pressed: reset state and start the 150 ms timer
+hl.bind("Super_L", function()
+    superDown = true
+    comboUsed = false
+    heldLong  = false
+    tapToken  = tapToken + 1
+    local myToken = tapToken
+    hl.timer(function()
+        if tapToken == myToken then heldLong = true end
+    end, { timeout = 150, type = "oneshot" })
+end, { transparent = true, non_consuming = true })
+
+-- Super released: open only for a quick, solo tap
+hl.bind("SUPER + SUPER_L", function()
+    tapToken = tapToken + 1          -- cancels the pending timer
+    if superDown and not heldLong and not comboUsed then
+        hl.dispatch(hl.dsp.exec_cmd("pkill fuzzel || fuzzel"))
+    end
+    superDown, heldLong, comboUsed = false, false, false
+end, { release = true, transparent = true, non_consuming = true })
