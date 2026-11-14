@@ -3,7 +3,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("waybar")
     hl.exec_cmd("mako")
     hl.exec_cmd("hypridle")
-    hl.exec_cmd("easyeffects")
+    hl.exec_cmd("com.github.wwmm.easyeffects")
 end)
 
 --cursor theme
