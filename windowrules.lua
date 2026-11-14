@@ -100,3 +100,11 @@ hl.window_rule({
     float  = true,
     center = true,
 })
+
+--blur the background behind wlogout
+hl.layer_rule({
+    name  = "wlogout-blur",
+    match = { namespace = "^logout_dialog$" },
+    blur  = true,
+    ignore_alpha = 0.2,
+})

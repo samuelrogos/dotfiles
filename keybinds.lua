@@ -131,3 +131,7 @@ hl.bind(mainMod .. " + S", hl.dsp.exec_cmd(
 
 -- Whole focused monitor to the clipboard
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("grim - | wl-copy --type image/png"))
+
+--session
+hl.bind("SUPER + X", hl.dsp.exec_cmd(
+    "pkill wlogout || wlogout -b 5 -c 24 -r 24 -L 200 -R 200 -T 400 -B 400"))
