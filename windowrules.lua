@@ -71,14 +71,6 @@ hl.window_rule({
     move  = "monitor_w-window_w-20 monitor_h-window_h-20",
 })
 
-hl.window_rule({
-    match = {
-        class = "^(Thunar)$"
-    },
-    float = true,
-    center = true,
-    size = { 900, 600 } -- Adjust width and height in pixels to your liking
-})
 
 ---------------------------
 ---- PRIVACY           ----
@@ -100,4 +92,11 @@ hl.layer_rule({
     match = { namespace = "^launcher$" },
     blur  = true,
     ignore_alpha = 0.3,   -- skip blur on the fully transparent corners
+})
+
+hl.window_rule({
+    name  = "float-thunar",
+    match = { class = "^([Tt]hunar)$" },
+    float  = true,
+    center = true,
 })
