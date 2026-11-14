@@ -108,3 +108,11 @@ hl.layer_rule({
     blur  = true,
     ignore_alpha = 0.2,
 })
+
+--blur the background behind media popups (like from waybar)
+hl.layer_rule({
+    name  = "media-popup-blur",
+    match = { namespace = "^media-popup$" },
+    blur  = true,
+    ignore_alpha = 0.3,
+})

@@ -21,3 +21,8 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("mpvpaper -o " .. opts .. " DP-2 " .. video)
     hl.exec_cmd("~/.config/hypr/scripts/wallpaper-pause.sh")
 end)
+
+-- Eww daemon
+hl.on("hyprland.start", function()
+    hl.exec_cmd("eww daemon")
+end)
