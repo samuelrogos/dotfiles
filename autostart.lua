@@ -19,4 +19,5 @@ hl.on("hyprland.start", function()
     local opts  = [["no-audio loop hwdec=auto"]]
     hl.exec_cmd("mpvpaper -o " .. opts .. " DP-1 " .. video)
     hl.exec_cmd("mpvpaper -o " .. opts .. " DP-2 " .. video)
+    hl.exec_cmd("~/.config/hypr/scripts/wallpaper-pause.sh")
 end)
