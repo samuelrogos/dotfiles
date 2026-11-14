@@ -14,7 +14,7 @@ hl.monitor({
 hl.monitor({
     output   = "DP-2",
     mode     = "1920x1080@120",
-    position = "2560x0",
+    position = "2560x360",
     scale    = 1,
 })
 
