@@ -116,3 +116,14 @@ hl.layer_rule({
     blur  = true,
     ignore_alpha = 0.3,
 })
+
+--blur the background behind waybar and corners
+hl.layer_rule({
+    name         = "bar-blur",
+    match        = { namespace = "^(waybar|bar-corner)$" },
+    blur         = true,
+    ignore_alpha = 0.2,
+})
+
+hl.layer_rule({ name = "waybar-blur", match = { namespace = "waybar" },     blur = true, ignore_alpha = 0.2 })
+hl.layer_rule({ name = "corner-blur", match = { namespace = "bar-corner" }, blur = true, ignore_alpha = 0.2 })
