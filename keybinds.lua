@@ -119,3 +119,15 @@ hl.bind("SUPER + SUPER_L", function()
     end
     superDown, heldLong, comboUsed = false, false, false
 end, { release = true, transparent = true, non_consuming = true })
+
+--Screen capture
+-- Dark dim over the screen, clear selection, mauve outline
+local sel = "slurp -b 00000066 -c cba6f7ff -s 00000000 -w 2"
+
+-- Drag to select, save to ~/Pictures/Screenshots AND copy
+hl.bind(mainMod .. " + S", hl.dsp.exec_cmd(
+    'mkdir -p ~/Pictures/Screenshots && f=~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png'
+    .. ' && grim -g "$(' .. sel .. ')" "$f" && wl-copy --type image/png < "$f"'))
+
+-- Whole focused monitor to the clipboard
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("grim - | wl-copy --type image/png"))
