@@ -121,7 +121,7 @@ if hl.plugin.hyprliquid then
         ["hyprliquid:effect"] = "liquid_glass",
         ["hyprliquid:tint_color"] = "rgba(0x1a, 0x1b, 0x26, 0.5)",
         ["hyprliquid:highlight_style"] = 2,
-        ["hyprliquid:glass_dispersion"] = true
+        ["hyprliquid:glass_dispersion"] = false
     });
 
     hl.window_rule(
@@ -134,7 +134,7 @@ if hl.plugin.hyprliquid then
         ["hyprliquid:rounding_lua"] = 24,
         ["hyprliquid:effect"] = "liquid_glass",
         ["hyprliquid:highlight_style"] = 2,
-        ["hyprliquid:glass_dispersion"] = true
+        ["hyprliquid:glass_dispersion"] = false
     });
 
 
@@ -149,7 +149,7 @@ if hl.plugin.hyprliquid then
         ["hyprliquid:effect"] = "liquid_glass",
         ["hyprliquid:tint_color"] = "rgba(0x1a, 0x1b, 0x26, 0.5)",
         ["hyprliquid:highlight_style"] = 2,
-        ["hyprliquid:glass_dispersion"] = true
+        ["hyprliquid:glass_dispersion"] = false
     });
 
     hl.layer_rule({
@@ -170,7 +170,7 @@ if hl.plugin.hyprliquid then
         ["hyprliquid:tint_color"] = "rgba(0x1a, 0x1b, 0x26, 0.5)",
         ["hyprliquid:corner_radius"]    = 24,
         ["hyprliquid:highlight_style"]  = 2,
-        ["hyprliquid:glass_dispersion"] = true,
+        ["hyprliquid:glass_dispersion"] = false,
     });
 
     hl.layer_rule({
@@ -179,8 +179,17 @@ if hl.plugin.hyprliquid then
         ["hyprliquid:effect"]                = "liquid_glass",
         ["hyprliquid:corner_radius"]         = 24,   -- match your button border-radius in style.css
         ["hyprliquid:highlight_style"]       = 2,
-        ["hyprliquid:glass_dispersion"]      = true,
+        ["hyprliquid:glass_dispersion"]      = false,
         ["hyprliquid:vdf_map_mode"]          = 2,
         ["hyprliquid:vdf_map_update_policy"] = "once",
+    });
+
+    hl.layer_rule({
+        name  = "fuzzel",
+        match = { namespace = "launcher" },
+        ["hyprliquid:effect"]           = "liquid_glass",
+        ["hyprliquid:corner_radius"]    = 24,
+        ["hyprliquid:highlight_style"]  = 2,
+        ["hyprliquid:glass_dispersion"] = false,
     });
 end

@@ -86,13 +86,6 @@ hl.window_rule({
 -- Always keep video players fully opaque:
 hl.window_rule({ name = "opaque-video", match = { class = "^(mpv|vlc)$" }, opaque = true })
 
--- fuzzel blur: blur the background behind fuzzel, but not the corners (which are transparent)
-hl.layer_rule({
-    name  = "fuzzel-blur",
-    match = { namespace = "^launcher$" },
-    blur  = true,
-    ignore_alpha = 0.3,   -- skip blur on the fully transparent corners
-})
 
 hl.window_rule({
     name  = "float-thunar",
