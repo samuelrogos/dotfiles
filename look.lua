@@ -156,7 +156,7 @@ if hl.plugin.hyprliquid then
         name = "waybar",
         match = { namespace = "waybar" },
         ["hyprliquid:effect"] = "liquid_glass",
-        ["hyprliquid:corner_radius"] = 24,
+        ["hyprliquid:corner_radius"] = 12,
         ["hyprliquid:highlight_style"] = 2,
         ["hyprliquid:glass_dispersion"] = false,
         ["hyprliquid:vdf_map_mode"] = 4,
