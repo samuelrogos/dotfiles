@@ -1,5 +1,5 @@
 local c = {
-    mauve    = "rgba(cba6f7ee)",
+    mauve    = "rgba(ffffffee)",
     blue     = "rgba(89b4faee)",
     surface  = "rgba(45475aaa)",
     shadow   = 0xee11111b,   -- shadow.color wants ARGB as a number: 0xAARRGGBB
@@ -171,5 +171,16 @@ if hl.plugin.hyprliquid then
         ["hyprliquid:corner_radius"]    = 24,
         ["hyprliquid:highlight_style"]  = 2,
         ["hyprliquid:glass_dispersion"] = true,
+    });
+
+    hl.layer_rule({
+        name  = "wlogout",
+        match = { namespace = "logout_dialog" },
+        ["hyprliquid:effect"]                = "liquid_glass",
+        ["hyprliquid:corner_radius"]         = 24,   -- match your button border-radius in style.css
+        ["hyprliquid:highlight_style"]       = 2,
+        ["hyprliquid:glass_dispersion"]      = true,
+        ["hyprliquid:vdf_map_mode"]          = 2,
+        ["hyprliquid:vdf_map_update_policy"] = "once",
     });
 end
