@@ -61,9 +61,9 @@ hl.bind(mainMod .. " + SHIFT + mouse_up",   hl.dsp.window.move({ workspace = "e-
 
 -- Music controls
 -- Music controls (Spotify first, any other player as fallback)
-hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl -p 'spotify,%any' play-pause"), { locked = true })
-hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl -p 'spotify,%any' next"),       { locked = true })
-hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl -p 'spotify,%any' previous"),   { locked = true })
+hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl --player=spotify,%any -p 'spotify,%any' play-pause"), { locked = true })
+hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl --player=spotify,%any -p 'spotify,%any' next"),       { locked = true })
+hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl --player=spotify,%any -p 'spotify,%any' previous"),   { locked = true })
 
 -- Volume
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true })
