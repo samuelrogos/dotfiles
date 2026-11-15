@@ -31,3 +31,8 @@ end)
 hl.on("hyprland.start", function()
     hl.exec_cmd("eww daemon && sleep 1 && eww open corner-left --screen 0 --id cl0 && eww open corner-right --screen 0 --id cr0 && eww open corner-left --screen 1 --id cl1 && eww open corner-right --screen 1 --id cr1")
 end)
+
+-- Hyprglass plugin
+hl.on("hyprland.start", function()
+    hl.exec_cmd("hyprctl plugin load /usr/lib/libhyprliquid.so")
+end)

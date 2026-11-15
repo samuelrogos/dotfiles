@@ -13,7 +13,7 @@ hl.config({
         layout      = "dwindle",
         gaps_in     = 5,
         gaps_out    = 12,
-        border_size = 2,
+        border_size = 0,
  
         col = {
             active_border   = { colors = { c.mauve, c.blue }, angle = 45 },
@@ -25,13 +25,13 @@ hl.config({
     },
  
     decoration = {
-        rounding         = 12,
+        rounding         = 24,
         rounding_power   = 4,      -- 2 = circular corners, 4 = squircle
         active_opacity   = 1.0,
         inactive_opacity = 0.95,
  
         shadow = {
-            enabled      = true,
+            enabled      = false,
             range        = 18,
             render_power = 3,
             color        = c.shadow,
@@ -94,3 +94,72 @@ hl.animation({ leaf = "layers",     enabled = true, speed = 4,   bezier = "easeO
 -- Workspaces: kept very short so scrolling through them feels instant.
 -- Set enabled = false for no animation at all.
 hl.animation({ leaf = "workspaces", enabled = true, speed = 1.5, bezier = "easeOutQuint", style = "fade" })
+
+
+
+if hl.plugin.hyprliquid then
+    hl.config(
+    {
+        plugin =
+        {
+            hyprliquid =
+            {
+                watch_system_color_scheme = true,
+                background_sharing = true
+            }
+        }
+    });
+
+    hl.window_rule(
+    {
+        name = "kitty",
+        match = { class = "kitty" },
+        border_size = 0,
+        no_blur = true,
+        no_shadow = true,
+        ["hyprliquid:rounding_lua"] = 24,
+        ["hyprliquid:effect"] = "liquid_glass",
+        ["hyprliquid:tint_color"] = "rgba(0x1a, 0x1b, 0x26, 0.5)",
+        ["hyprliquid:highlight_style"] = 2,
+        ["hyprliquid:glass_dispersion"] = true
+    });
+
+    hl.window_rule(
+    {
+        name = "app.zen_browser.zen",
+        match = { class = "app.zen_browser.zen" },
+        border_size = 0,
+        no_blur = true,
+        no_shadow = true,
+        ["hyprliquid:rounding_lua"] = 24,
+        ["hyprliquid:effect"] = "liquid_glass",
+        ["hyprliquid:highlight_style"] = 2,
+        ["hyprliquid:glass_dispersion"] = true
+    });
+
+
+    hl.window_rule(
+    {
+        name = "thunar",
+        match = { class = "thunar" },
+        border_size = 0,
+        no_blur = true,
+        no_shadow = true,
+        ["hyprliquid:rounding_lua"] = 24,
+        ["hyprliquid:effect"] = "liquid_glass",
+        ["hyprliquid:tint_color"] = "rgba(0x1a, 0x1b, 0x26, 0.5)",
+        ["hyprliquid:highlight_style"] = 2,
+        ["hyprliquid:glass_dispersion"] = true
+    });
+
+    hl.layer_rule({
+        name = "waybar",
+        match = { namespace = "waybar" },
+        ["hyprliquid:effect"] = "liquid_glass",
+        ["hyprliquid:corner_radius"] = 24,
+        ["hyprliquid:highlight_style"] = 2,
+        ["hyprliquid:glass_dispersion"] = false,
+        ["hyprliquid:vdf_map_mode"] = 4,
+        ["hyprliquid:vdf_map_update_policy"] = "onchange"
+    });
+end
