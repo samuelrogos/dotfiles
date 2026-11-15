@@ -162,4 +162,14 @@ if hl.plugin.hyprliquid then
         ["hyprliquid:vdf_map_mode"] = 4,
         ["hyprliquid:vdf_map_update_policy"] = "onchange"
     });
+
+    hl.layer_rule({
+        name  = "eww-player",
+        match = { namespace = "media-popup" },
+        ["hyprliquid:effect"]           = "liquid_glass",
+        ["hyprliquid:tint_color"] = "rgba(0x1a, 0x1b, 0x26, 0.5)",
+        ["hyprliquid:corner_radius"]    = 24,
+        ["hyprliquid:highlight_style"]  = 2,
+        ["hyprliquid:glass_dispersion"] = true,
+    });
 end
