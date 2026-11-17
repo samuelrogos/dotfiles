@@ -193,3 +193,30 @@ if hl.plugin.hyprliquid then
         ["hyprliquid:glass_dispersion"] = false,
     });
 end
+
+
+--Glass Settings
+local class = "^dev\\.glass\\.Settings$"
+
+hl.window_rule({
+    name   = "glass-settings",
+    match  = { class = class },
+    float  = true,
+    size   = { 1040, 700 },
+    center = true,
+})
+
+if hl.plugin.hyprliquid then
+    hl.window_rule({
+        name  = "glass-settings-glass",
+        match = { class = class },
+        border_size = 0,
+        no_blur     = true,
+        no_shadow   = true,
+        ["hyprliquid:rounding_lua"]     = 24,
+        ["hyprliquid:effect"]           = "liquid_glass",
+        ["hyprliquid:tint_color"]       = "rgba(0x1a, 0x1b, 0x26, 0.5)",
+        ["hyprliquid:highlight_style"]  = 2,
+        ["hyprliquid:glass_dispersion"] = false,
+    })
+end

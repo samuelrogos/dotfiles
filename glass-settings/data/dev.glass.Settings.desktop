@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Glass Settings
+GenericName=Settings
+Comment=Wi-Fi, Bluetooth, sound and wallpaper
+Exec=@BIN@
+Icon=dev.glass.Settings
+Terminal=false
+Categories=Settings;DesktopSettings;GTK;
+Keywords=wifi;wi-fi;network;bluetooth;sound;audio;volume;wallpaper;settings;
+StartupNotify=true
+StartupWMClass=dev.glass.Settings

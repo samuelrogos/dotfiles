@@ -14,13 +14,18 @@ hl.on("hyprland.start", function()
 end)
 
 -- Wallpaper
+-- gs-off: hl.on("hyprland.start", function()
+-- gs-off:     local video = "/home/samuel/Videos/Wallpapers/crownofthorns.mp4"
+-- gs-off:     local opts  = [["no-audio loop hwdec=auto"]]
+-- gs-off:     hl.exec_cmd("mpvpaper -o " .. opts .. " DP-1 " .. video)
+-- gs-off:     hl.exec_cmd("mpvpaper -o " .. opts .. " DP-2 " .. video)
+-- gs-off:     hl.exec_cmd("~/.config/hypr/scripts/wallpaper-pause.sh")
+-- gs-off: end)
+-- glass-settings:begin (wallpaper is managed by Glass Settings; change it in the app)
 hl.on("hyprland.start", function()
-    local video = "/home/samuel/Videos/winterforest.mp4"
-    local opts  = [["no-audio loop hwdec=auto"]]
-    hl.exec_cmd("mpvpaper -o " .. opts .. " DP-1 " .. video)
-    hl.exec_cmd("mpvpaper -o " .. opts .. " DP-2 " .. video)
-    hl.exec_cmd("~/.config/hypr/scripts/wallpaper-pause.sh")
+    hl.exec_cmd("/home/samuel/.local/bin/glass-settings --restore-wallpaper")
 end)
+-- glass-settings:end
 
 -- Eww daemon
 hl.on("hyprland.start", function()

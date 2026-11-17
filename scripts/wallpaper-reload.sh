@@ -1,8 +1,11 @@
 #!/usr/bin/env bash
-pkill mpvpaper
-pkill -f wallpaper-pause.sh
-sleep 0.5
-VIDEO=/home/samuel/Videos/winterforest.mp4
-mpvpaper -o "no-audio loop hwdec=auto" DP-1 "$VIDEO" >/dev/null 2>&1 &
-mpvpaper -o "no-audio loop hwdec=auto" DP-2 "$VIDEO" >/dev/null 2>&1 &
-~/.config/hypr/scripts/wallpaper-pause.sh >/dev/null 2>&1 &
+# glass-settings:begin (re-applies the wallpaper chosen in Glass Settings)
+exec /home/samuel/.local/bin/glass-settings --restore-wallpaper
+# glass-settings:end
+# gs-off: pkill mpvpaper
+# gs-off: pkill -f wallpaper-pause.sh
+# gs-off: sleep 0.5
+# gs-off: VIDEO=/home/samuel/Videos/Wallpapers/crownofthorns.mp4
+# gs-off: mpvpaper -o "no-audio loop hwdec=auto" DP-1 "$VIDEO" >/dev/null 2>&1 &
+# gs-off: mpvpaper -o "no-audio loop hwdec=auto" DP-2 "$VIDEO" >/dev/null 2>&1 &
+# gs-off: ~/.config/hypr/scripts/wallpaper-pause.sh >/dev/null 2>&1 &

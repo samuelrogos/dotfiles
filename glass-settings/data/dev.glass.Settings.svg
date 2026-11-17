@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b4befe"/>
+      <stop offset="1" stop-color="#89b4fa"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.60"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.35"/>
+    </linearGradient>
+    <clipPath id="clip"><rect x="8" y="8" width="112" height="112" rx="28"/></clipPath>
+    <filter id="soft" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="4"/></filter>
+  </defs>
+
+  <!-- soft shadow -->
+  <rect x="12" y="16" width="104" height="104" rx="26" fill="#11111b" opacity="0.38" filter="url(#soft)"/>
+
+  <!-- glass tile -->
+  <g clip-path="url(#clip)">
+    <rect x="8" y="8" width="112" height="112" fill="url(#tile)"/>
+    <rect x="8" y="8" width="112" height="62" fill="url(#gloss)"/>
+  </g>
+  <rect x="8.75" y="8.75" width="110.5" height="110.5" rx="27.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+
+  <!-- three sliders: dim track, solid filled part, glass bead -->
+  <g stroke-linecap="round" fill="none" stroke="#11111b">
+    <g stroke-width="7">
+      <path d="M32 44H96" stroke-opacity="0.28"/>
+      <path d="M32 64H96" stroke-opacity="0.28"/>
+      <path d="M32 84H96" stroke-opacity="0.28"/>
+      <path d="M32 44H78" stroke-opacity="0.82"/>
+      <path d="M32 64H52" stroke-opacity="0.82"/>
+      <path d="M32 84H68" stroke-opacity="0.82"/>
+    </g>
+  </g>
+  <g fill="#ffffff" stroke="#11111b" stroke-opacity="0.82" stroke-width="5">
+    <circle cx="78" cy="44" r="9.5"/>
+    <circle cx="52" cy="64" r="9.5"/>
+    <circle cx="68" cy="84" r="9.5"/>
+  </g>
+</svg>

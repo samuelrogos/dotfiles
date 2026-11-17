@@ -4,18 +4,20 @@ local launcher = "fuzzel"
 local browser  = "app.zen_browser.zen"
 local code = "com.visualstudio.code"
 local files = "thunar"
+local settings = "/home/samuel/.local/bin/glass-settings"
 
 
 
 ---------------------------
 ---- APPS & SESSION    ----
 ---------------------------
-hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(terminal))
-hl.bind(mainMod .. " + W",      hl.dsp.exec_cmd(browser))
-hl.bind(mainMod .. " + L",      hl.dsp.exec_cmd("hyprlock"))
-hl.bind(mainMod .. " + C",      hl.dsp.exec_cmd(code))
-hl.bind(mainMod .. " + E",      hl.dsp.exec_cmd(files))
-hl.bind(mainMod .. " + SHIFT + X", hl.dsp.exit())
+hl.bind(mainMod .. " + T",          hl.dsp.exec_cmd(terminal))
+hl.bind(mainMod .. " + W",          hl.dsp.exec_cmd(browser))
+hl.bind(mainMod .. " + L",          hl.dsp.exec_cmd("hyprlock"))
+hl.bind(mainMod .. " + C",          hl.dsp.exec_cmd(code))
+hl.bind(mainMod .. " + E",          hl.dsp.exec_cmd(files))
+hl.bind(mainMod .. " + I",          hl.dsp.exec_cmd(settings))
+hl.bind(mainMod .. " + SHIFT + X",  hl.dsp.exit())
  
 ---------------------------
 ---- WINDOW MANAGEMENT ----
