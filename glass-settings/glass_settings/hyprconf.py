@@ -79,6 +79,9 @@ if hl.plugin.hyprliquid then
     })
 end
 
+-- Values set on the Appearance / Input pages (written by the app; absent until you change something).
+pcall(require, "glass_overrides")
+
 -- Optional keybind: remove the two leading dashes to enable it.
 -- hl.bind("SUPER + I", hl.dsp.exec_cmd(@BIN@))
 '''
@@ -436,11 +439,12 @@ def remove(hypr_dir: Path, dry_run: bool = False) -> Report:
         if res.changed:
             _write(path, res.text, dry_run)
             rep.actions.append(f"{verb}: {msg}")
-    rules = hypr_dir / "glass_settings.lua"
-    if rules.exists():
-        if not dry_run:
-            rules.unlink()
-        rep.actions.append(f"{verb}: delete glass_settings.lua")
+    for generated in ("glass_settings.lua", "glass_overrides.lua"):
+        path = hypr_dir / generated
+        if path.exists():
+            if not dry_run:
+                path.unlink()
+            rep.actions.append(f"{verb}: delete {generated}")
     return rep
 
 

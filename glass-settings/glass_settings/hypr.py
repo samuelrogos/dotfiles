@@ -62,3 +62,39 @@ def version() -> str:
     if isinstance(data, dict):
         return str(data.get("tag") or data.get("version") or "")
     return ""
+
+
+# --- key bindings (for the Shortcuts page) ------------------------------------------------------------------
+
+_MODS = ((64, "Super"), (8, "Alt"), (4, "Ctrl"), (1, "Shift"))
+
+
+@dataclass
+class Bind:
+    keys: str
+    action: str
+    description: str = ""
+
+
+def parse_binds(data: Any) -> list[Bind]:
+    out: list[Bind] = []
+    if not isinstance(data, list):
+        return out
+    for b in data:
+        if not isinstance(b, dict):
+            continue
+        key = str(b.get("key") or "")
+        if not key and b.get("keycode"):
+            key = f"code:{b['keycode']}"
+        if not key:
+            continue
+        mask = int(b.get("modmask") or 0)
+        mods = [name for bit, name in _MODS if mask & bit]
+        action = " ".join(x for x in (str(b.get("dispatcher") or ""), str(b.get("arg") or "")) if x)
+        out.append(Bind(" + ".join(mods + [key]), action, str(b.get("description") or "")))
+    return out
+
+
+def binds() -> Optional[list[Bind]]:
+    data = hyprctl_json("binds")
+    return None if data is None else parse_binds(data)

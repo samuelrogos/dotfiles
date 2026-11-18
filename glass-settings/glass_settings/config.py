@@ -19,6 +19,7 @@ DEFAULTS: dict[str, Any] = {
         "recent": [],
     },
     "last_monitors": [],
+    "hypr": {},                     # overrides written to glass_overrides.lua (see overrides.py)
 }
 
 MAX_RECENT = 8

@@ -1,6 +1,6 @@
 # Glass Settings
 
-A small settings app for an Arch + Hyprland setup: **Wi-Fi, Bluetooth, Sound and Wallpaper** in one
+A small settings app for an Arch + Hyprland setup: **Wi-Fi, Bluetooth, Sound, Wallpaper, Appearance, Input and Shortcuts** in one
 liquid-glass window. GTK 4 and Python, no libadwaita. It drives the tools you already have
 (NetworkManager, BlueZ, PipeWire/PulseAudio, mpvpaper) and is themed Catppuccin Mocha to match the dotfiles
 it was made for.
@@ -16,6 +16,9 @@ refraction behind the window are drawn by the hyprliquid plugin.</sub>
 | **Bluetooth** | on/off, scan, pair / connect / disconnect / forget, battery level when the device reports it |
 | **Sound** | choose the output and input device, volume slider and mute for the one in use |
 | **Wallpaper** | pick a **video** (loops) or a **picture**, preview, Fill / Fit / Stretch, pause while a window is fullscreen, hardware decoding, start with Hyprland, recent list |
+| **Appearance** | gaps, border width, corner rounding, window opacity, blur, shadows, animations |
+| **Input** | key repeat rate and delay, Num Lock, pointer speed, natural scrolling, focus follows mouse |
+| **Shortcuts** | every key binding Hyprland has loaded, with search (read-only; edit them in `keybinds.lua`) |
 | **About** | which tools were found and whether the Hyprland integration is set up |
 
 <p>
@@ -84,7 +87,7 @@ unless you add `--purge`. `--dry-run` previews, `--keep-hypr` leaves the Hyprlan
 ## Using it
 
 Open **Glass Settings** from your launcher, or run `glass-settings` (`--page wallpaper` opens a given page).
-`Esc` / `Ctrl+W` close it, `Ctrl+1` to `Ctrl+5` switch pages. A second launch just raises the open window.
+`Esc` / `Ctrl+W` close it, `Ctrl+1` to `Ctrl+8` switch pages. A second launch just raises the open window.
 
 A keybind in `keybinds.lua` (`SUPER + I` is free in your current file):
 
@@ -93,6 +96,15 @@ hl.bind(mainMod .. " + I", hl.dsp.exec_cmd("glass-settings"))
 ```
 
 Other commands: `--restore-wallpaper`, `--stop-wallpaper`, `--setup-hyprland [--dry-run]`, `--remove-hyprland`.
+
+### Appearance and Input
+
+These pages never edit your `look.lua` or `input.lua`. A change is saved to `config.json` and written to
+one generated file, `~/.config/hypr/glass_overrides.lua`, which `glass_settings.lua` loads last, so it wins over
+your own values. The app then runs `hyprctl reload`. **Reset** (top right) empties the file and your own config
+applies again. The sliders show what Hyprland is using right now (`hyprctl getoption`), not what is in the file.
+Re-run `./install.sh` after updating so `glass_settings.lua` contains the line that loads the generated file.
+Options that need a restart (cursor theme, keyboard layout) are not offered.
 
 ### Wallpaper
 
@@ -128,6 +140,8 @@ goes to the backups folder), so keep any tuning somewhere else or re-apply it.
 - Bluetooth: pairing is "Just Works" only (headphones, speakers, mice, phones). Devices that ask for a PIN
   need `bluetoothctl` by hand.
 - Sound: volume and mute for the device in use; no per-app volumes.
+- Appearance / Input: a fixed list of common options; anything else stays in your own Lua files.
+- Shortcuts: read-only. The binding list comes from `hyprctl binds`, and I couldn't check how it describes Lua-defined binds.
 - Wallpaper: one wallpaper on all monitors. `--page` is ignored when a window is already open.
 
 ## Troubleshooting

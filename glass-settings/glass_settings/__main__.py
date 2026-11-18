@@ -8,7 +8,7 @@ from pathlib import Path
 
 from . import APP_NAME, __version__
 
-PAGES = ("wifi", "bluetooth", "sound", "wallpaper", "about")
+PAGES = ("wifi", "bluetooth", "sound", "wallpaper", "appearance", "input", "shortcuts", "about")
 
 
 def _print_report(rep) -> None:
@@ -21,7 +21,7 @@ def _print_report(rep) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(prog="glass-settings", description=f"{APP_NAME}: Wi-Fi, Bluetooth, sound and wallpaper.")
+    ap = argparse.ArgumentParser(prog="glass-settings", description=f"{APP_NAME}: Wi-Fi, Bluetooth, sound, wallpaper, appearance, input and shortcuts.")
     ap.add_argument("--page", choices=PAGES, help="open on this page")
     ap.add_argument("--restore-wallpaper", action="store_true", help="apply the saved wallpaper and exit (used at login)")
     ap.add_argument("--stop-wallpaper", action="store_true", help="stop the wallpaper processes and exit")

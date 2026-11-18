@@ -465,6 +465,51 @@ def main() -> int:
         yield 400
         shot(win, "17-about")
 
+        print("\nAppearance / Input / Shortcuts", flush=True)
+        app_pg, inp, sc = (win.pages[k] for k in ("appearance", "input", "shortcuts"))
+        win.show_page("appearance")
+        ok = yield from wait_for(lambda: app_pg.values.get("general:gaps_in") == 5)
+        check("Appearance shows the value Hyprland reports", ok, str(app_pg.values.get("general:gaps_in")))
+        check("blur switch follows Hyprland", app_pg.controls["decoration:blur:enabled"].get_active())
+        check("no hook warning when the rules file is current", not app_pg.hook_note.get_text(), app_pg.hook_note.get_text())
+        app_pg.controls["general:gaps_in"].set_value(9)
+        app_pg.controls["decoration:blur:enabled"].set_active(False)
+        ov = env["hypr"] / "glass_overrides.lua"
+        ok = yield from wait_for(lambda: ov.exists() and "gaps_in = 9" in ov.read_text() and "enabled = false" in ov.read_text(), 4000)
+        check("changes are written to glass_overrides.lua", ok, ov.read_text() if ov.exists() else "no file")
+        ok = yield from wait_for(lambda: state()["hypr"]["reloads"] >= 1, 3000)
+        check("Hyprland is reloaded after a change", ok)
+        check("value label follows the slider", app_pg.value_labels["general:gaps_in"].get_text() == "9")
+        check("hand-written look.lua is untouched", not (env["hypr"] / "look.lua").exists() or "glass" not in (env["hypr"] / "look.lua").read_text())
+        yield 300
+        shot(win, "18-appearance")
+        app_pg.reset()
+        ok = yield from wait_for(lambda: ov.exists() and "gaps_in" not in ov.read_text(), 4000)
+        check("Reset clears the overrides", ok)
+        yield 600
+
+        win.show_page("input")
+        ok = yield from wait_for(lambda: inp.values.get("input:repeat_rate") == 40)
+        check("Input shows the key repeat rate", ok, str(inp.values.get("input:repeat_rate")))
+        inp.controls["input:follow_mouse"]._buttons["2"].set_active(True)
+        ok = yield from wait_for(lambda: ov.exists() and "follow_mouse = 2" in ov.read_text(), 4000)
+        check("segmented choice is written", ok)
+        yield 300
+        shot(win, "19-input")
+        inp.reset()
+        yield 800
+
+        win.show_page("shortcuts")
+        ok = yield from wait_for(lambda: len(sc.rows) == 2)
+        check("Shortcuts lists the bindings", ok, str(len(sc.rows)))
+        sc.search.set_text("screenshot")
+        yield 300
+        visible = [r for r in sc.rows if r.get_mapped() and sc._filter(r)]
+        check("search filters the list", len(visible) == 1 and "Shift" in visible[0].haystack.title(), str(len(visible)))
+        sc.search.set_text("")
+        yield 300
+        shot(win, "20-shortcuts")
+
         print("\nWindow", flush=True)
         win.show_page("wifi")
         yield 300

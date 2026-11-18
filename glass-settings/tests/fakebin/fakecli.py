@@ -96,6 +96,13 @@ def default_state() -> dict:
                 {"name": "DP-2", "width": 1920, "height": 1080, "activeWorkspace": {"id": 2}, "focused": False},
             ],
             "clients": [],
+            "options": {"general:gaps_in": 5, "decoration:blur:enabled": 1, "decoration:active_opacity": 1.0,
+                        "input:follow_mouse": 1, "input:repeat_rate": 40},
+            "binds": [
+                {"modmask": 64, "key": "T", "dispatcher": "exec", "arg": "kitty", "description": ""},
+                {"modmask": 65, "key": "S", "dispatcher": "exec", "arg": "grim - | wl-copy", "description": "screenshot"},
+            ],
+            "reloads": 0,
         },
     }
 
@@ -441,6 +448,21 @@ def hyprctl(argv: list[str], st: dict) -> int:
         return 0
     if args[:1] == ["version"]:
         print(json.dumps({"branch": "main", "tag": h["version"], "commit": "0000000"}))
+        return 0
+    if args[:1] == ["getoption"] and len(args) > 1:
+        val = h["options"].get(args[1])
+        if val is None:
+            err("no such option")
+            return 1
+        print(json.dumps({"option": args[1], "float" if isinstance(val, float) else "int": val, "set": True}))
+        return 0
+    if args[:1] == ["binds"]:
+        print(json.dumps(h["binds"]))
+        return 0
+    if args[:1] == ["reload"]:
+        h["reloads"] += 1
+        save(st)
+        out("ok")
         return 0
     if args[:2] == ["plugin", "list"]:
         if not h["plugins"]:
