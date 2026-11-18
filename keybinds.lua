@@ -13,7 +13,7 @@ local settings = "/home/samuel/.local/bin/glass-settings"
 ---------------------------
 hl.bind(mainMod .. " + T",          hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + W",          hl.dsp.exec_cmd(browser))
-hl.bind(mainMod .. " + L",          hl.dsp.exec_cmd("hyprlock"))
+hl.bind(mainMod .. " + L",          hl.dsp.exec_cmd("/home/samuel/.config/hypr/scripts/lock.sh"))
 hl.bind(mainMod .. " + C",          hl.dsp.exec_cmd(code))
 hl.bind(mainMod .. " + E",          hl.dsp.exec_cmd(files))
 hl.bind(mainMod .. " + I",          hl.dsp.exec_cmd(settings))
