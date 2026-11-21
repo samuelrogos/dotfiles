@@ -9,9 +9,14 @@ hl.config({
             size = 2,
         },
         inactive_opacity = 0.948,
+        rounding = 14,
     },
     general = {
+        border_size = 0,
         gaps_in = 6,
         gaps_out = 6,
+    },
+    input = {
+        repeat_rate = 40,
     },
 })

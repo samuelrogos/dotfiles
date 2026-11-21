@@ -8,4 +8,5 @@ exec /home/samuel/.local/bin/glass-settings --restore-wallpaper
 # gs-off: VIDEO=/home/samuel/Videos/Wallpapers/crownofthorns.mp4
 # gs-off: mpvpaper -o "no-audio loop hwdec=auto" DP-1 "$VIDEO" >/dev/null 2>&1 &
 # gs-off: mpvpaper -o "no-audio loop hwdec=auto" DP-2 "$VIDEO" >/dev/null 2>&1 &
+# gs-off: mpvpaper -o "no-audio loop hwdec=auto" HDMI-A-1 "$VIDEO" >/dev/null 2>&1 &
 # gs-off: ~/.config/hypr/scripts/wallpaper-pause.sh >/dev/null 2>&1 &

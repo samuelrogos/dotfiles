@@ -18,5 +18,12 @@ hl.monitor({
     scale    = 1,
 })
 
+hl.monitor({
+    output   = "HDMI-A-1",
+    mode     = "1920x1080@60",
+    position = "4480x360",
+    scale    = 1,
+})
+
 -- Anything else you plug in later goes to the right at its preferred mode
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
