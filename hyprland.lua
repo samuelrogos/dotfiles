@@ -6,3 +6,4 @@ require("windowrules")
 require("input")
 require("autostart")
 require("glass_settings") -- glass-settings
+require("glass_player") -- glass-player

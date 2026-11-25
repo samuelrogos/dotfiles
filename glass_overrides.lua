@@ -17,6 +17,7 @@ hl.config({
         gaps_out = 6,
     },
     input = {
+        repeat_delay = 250,
         repeat_rate = 40,
     },
 })
