@@ -463,7 +463,12 @@ def status(hypr_dir: Path) -> dict:
     except OSError:
         pass
     main = _read(hypr_dir / "hyprland.lua") or ""
-    st["rules"] = (hypr_dir / "glass_settings.lua").is_file() and any(
+    has_standalone = (hypr_dir / "glass_settings.lua").is_file() and any(
         _REQUIRE_RE.match(ln) for ln in main.splitlines()
     )
+    look_text = _read(hypr_dir / "look.lua") or ""
+    has_in_look = bool(re.search(r"dev\\*\.glass\\*\.Settings", look_text)) and any(
+        re.match(r'^\s*require\(\s*["\']look["\']\s*\)', ln) for ln in main.splitlines()
+    )
+    st["rules"] = has_standalone or has_in_look
     return st

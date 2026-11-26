@@ -78,8 +78,8 @@ class OptionsPage(Page):
     def on_show(self) -> None:
         self.hook_note.set_visible(not overrides.hooked())
         self.hook_note.set_text(
-            "Changes here won't take effect yet: re-run ./install.sh (or add pcall(require, \"glass_overrides\") "
-            "to glass_settings.lua) so Hyprland loads the generated file." if not overrides.hooked() else "")
+            "Changes here won't take effect yet: add pcall(require, \"glass_overrides\") "
+            "to look.lua (or re-run ./install.sh) so Hyprland loads the generated file." if not overrides.hooked() else "")
         self.pending = overrides.saved()
         bg(lambda: overrides.fetch_current(self._keys()), self._loaded)
 

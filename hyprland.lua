@@ -1,9 +1,8 @@
-require("keybinds")
 require("env")
-require("look")
 require("monitors")
+require("keybinds")
 require("windowrules")
 require("input")
+require("look")
 require("autostart")
-require("glass_settings") -- glass-settings
 require("glass_player") -- glass-player

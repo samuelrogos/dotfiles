@@ -172,12 +172,15 @@ def apply(values: dict[str, Any], reload: bool = True) -> proc.Result:
 
 
 def hooked() -> bool:
-    """Is the generated file actually loaded? (glass_settings.lua must be the newer version.)"""
-    rules = paths.hypr_dir() / "glass_settings.lua"
-    try:
-        return "glass_overrides" in rules.read_text(encoding="utf-8")
-    except OSError:
-        return False
+    """Is the generated file actually loaded? (checked across glass_settings.lua, look.lua, hyprland.lua)"""
+    hypr = paths.hypr_dir()
+    for name in ("glass_settings.lua", "look.lua", "hyprland.lua"):
+        try:
+            if "glass_overrides" in (hypr / name).read_text(encoding="utf-8"):
+                return True
+        except OSError:
+            continue
+    return False
 
 
 # --- reading what Hyprland is using now ------------------------------------------------------------------

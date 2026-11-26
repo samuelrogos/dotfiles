@@ -19,5 +19,6 @@ hl.config({
     input = {
         repeat_delay = 250,
         repeat_rate = 40,
+        sensitivity = 0.5,
     },
 })

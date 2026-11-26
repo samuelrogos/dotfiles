@@ -8,7 +8,7 @@ from pathlib import Path
 
 from . import APP_NAME, __version__
 
-PAGES = ("wifi", "bluetooth", "sound", "wallpaper", "appearance", "input", "shortcuts", "about")
+PAGES = ("wifi", "bluetooth", "sound", "wallpaper", "appearance", "input", "power", "shortcuts", "about")
 
 
 def _print_report(rep) -> None:

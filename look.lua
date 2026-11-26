@@ -48,8 +48,9 @@ hl.config({
     misc = {
         force_default_wallpaper = 1,    -- Set to 0 or 1 to disable the anime mascot wallpapers
         disable_hyprland_logo   = true, -- If true disables the random hyprland logo / anime girl background. :(
-        key_press_enables_dpms    = true,
-        mouse_move_enables_dpms   = true,
+        key_press_enables_dpms  = true,
+        mouse_move_enables_dpms = true,
+        vrr                     = 2,    -- Fullscreen-only Variable Refresh Rate
     },
  
     animations = {
@@ -99,127 +100,81 @@ hl.animation({ leaf = "workspaces", enabled = true, speed = 1.5, bezier = "easeO
 
 
 
-if hl.plugin.hyprliquid then
-    hl.config(
-    {
-        plugin =
-        {
-            hyprliquid =
-            {
-                watch_system_color_scheme = true,
-                background_sharing = true
-            }
-        }
-    });
-
-    hl.window_rule(
-    {
-        name = "kitty",
-        match = { class = "kitty" },
-        border_size = 0,
-        no_blur = true,
-        no_shadow = true,
-        ["hyprliquid:rounding_lua"] = 24,
-        ["hyprliquid:effect"] = "liquid_glass",
-        ["hyprliquid:tint_color"] = "rgba(0x1a, 0x1b, 0x26, 0.5)",
-        ["hyprliquid:highlight_style"] = 2,
-        ["hyprliquid:glass_dispersion"] = false
-    });
-
-    hl.window_rule(
-    {
-        name = "app.zen_browser.zen",
-        match = { class = "app.zen_browser.zen" },
-        border_size = 0,
-        no_blur = true,
-        no_shadow = true,
-        ["hyprliquid:rounding_lua"] = 24,
-        ["hyprliquid:effect"] = "liquid_glass",
-        ["hyprliquid:highlight_style"] = 2,
-        ["hyprliquid:glass_dispersion"] = false
-    });
-
-
-    hl.window_rule(
-    {
-        name = "thunar",
-        match = { class = "thunar" },
-        border_size = 0,
-        no_blur = true,
-        no_shadow = true,
-        ["hyprliquid:rounding_lua"] = 24,
-        ["hyprliquid:effect"] = "liquid_glass",
-        ["hyprliquid:tint_color"] = "rgba(0x1a, 0x1b, 0x26, 0.5)",
-        ["hyprliquid:highlight_style"] = 2,
-        ["hyprliquid:glass_dispersion"] = false
-    });
-
-    hl.layer_rule({
-        name = "waybar",
-        match = { namespace = "waybar" },
-        ["hyprliquid:effect"] = "liquid_glass",
-        ["hyprliquid:tint_color"] = "rgba(0x1a, 0x1b, 0x26, 0.5)",
-        ["hyprliquid:corner_radius"] = 12,
-        ["hyprliquid:highlight_style"] = 2,
-        ["hyprliquid:glass_dispersion"] = false,
-        ["hyprliquid:vdf_map_mode"] = 4,
-        ["hyprliquid:vdf_map_update_policy"] = "onchange"
-    });
-
-    hl.layer_rule({
-        name  = "eww-player",
-        match = { namespace = "media-popup" },
-        ["hyprliquid:effect"]           = "liquid_glass",
-        ["hyprliquid:tint_color"] = "rgba(0x1a, 0x1b, 0x26, 0.5)",
-        ["hyprliquid:corner_radius"]    = 24,
-        ["hyprliquid:highlight_style"]  = 2,
-        ["hyprliquid:glass_dispersion"] = false,
-    });
-
-    hl.layer_rule({
-        name  = "wlogout",
-        match = { namespace = "logout_dialog" },
-        ["hyprliquid:effect"]                = "liquid_glass",
-        ["hyprliquid:corner_radius"]         = 24,   -- match your button border-radius in style.css
-        ["hyprliquid:highlight_style"]       = 2,
-        ["hyprliquid:glass_dispersion"]      = false,
-        ["hyprliquid:vdf_map_mode"]          = 2,
-        ["hyprliquid:vdf_map_update_policy"] = "once",
-    });
-
-    hl.layer_rule({
-        name  = "fuzzel",
-        match = { namespace = "launcher" },
-        ["hyprliquid:effect"]           = "liquid_glass",
-        ["hyprliquid:corner_radius"]    = 24,
-        ["hyprliquid:highlight_style"]  = 2,
-        ["hyprliquid:glass_dispersion"] = false,
-    });
-end
-
-
---Glass Settings
-local class = "^dev\\.glass\\.Settings$"
+local GLASS_SETTINGS_CLASS = "^dev\\.glass\\.Settings$"
 
 hl.window_rule({
     name   = "glass-settings",
-    match  = { class = class },
+    match  = { class = GLASS_SETTINGS_CLASS },
     float  = true,
     size   = { 1040, 700 },
     center = true,
 })
 
 if hl.plugin.hyprliquid then
-    hl.window_rule({
-        name  = "glass-settings-glass",
-        match = { class = class },
-        border_size = 0,
-        no_blur     = true,
-        no_shadow   = true,
-        ["hyprliquid:rounding_lua"]     = 24,
-        ["hyprliquid:effect"]           = "liquid_glass",
-        ["hyprliquid:tint_color"]       = "rgba(0x1a, 0x1b, 0x26, 0.5)",
-        ["hyprliquid:highlight_style"]  = 2,
-        ["hyprliquid:glass_dispersion"] = false,
+    local GLASS_TINT = "rgba(0x1a, 0x1b, 0x26, 0.5)"
+
+    hl.config({
+        plugin = {
+            hyprliquid = {
+                watch_system_color_scheme = true,
+                background_sharing        = true,
+            },
+        },
     })
+
+    local function glass_window(name, class, extra)
+        local rule = {
+            name  = name,
+            match = { class = class },
+            border_size = 0,
+            no_blur     = true,
+            no_shadow   = true,
+            ["hyprliquid:rounding_lua"]     = 24,
+            ["hyprliquid:effect"]           = "liquid_glass",
+            ["hyprliquid:highlight_style"]  = 2,
+            ["hyprliquid:glass_dispersion"] = false,
+        }
+        if extra then
+            for k, v in pairs(extra) do rule[k] = v end
+        end
+        hl.window_rule(rule)
+    end
+
+    local function glass_layer(name, namespace, extra)
+        local rule = {
+            name  = name,
+            match = { namespace = namespace },
+            ["hyprliquid:effect"]           = "liquid_glass",
+            ["hyprliquid:corner_radius"]    = 24,
+            ["hyprliquid:highlight_style"]  = 2,
+            ["hyprliquid:glass_dispersion"] = false,
+        }
+        if extra then
+            for k, v in pairs(extra) do rule[k] = v end
+        end
+        hl.layer_rule(rule)
+    end
+
+    glass_window("kitty",               "kitty",               { ["hyprliquid:tint_color"] = GLASS_TINT })
+    glass_window("app.zen_browser.zen", "app.zen_browser.zen")
+    glass_window("thunar",              "^[Tt]hunar$",         { ["hyprliquid:tint_color"] = GLASS_TINT })
+    glass_window("glass-settings-glass", GLASS_SETTINGS_CLASS, { ["hyprliquid:tint_color"] = GLASS_TINT })
+
+    glass_layer("waybar", "waybar", {
+        ["hyprliquid:tint_color"]            = GLASS_TINT,
+        ["hyprliquid:corner_radius"]         = 12,
+        ["hyprliquid:vdf_map_mode"]          = 4,
+        ["hyprliquid:vdf_map_update_policy"] = "onchange",
+    })
+    glass_layer("eww-player", "media-popup", {
+        ["hyprliquid:tint_color"] = GLASS_TINT,
+    })
+    glass_layer("wlogout", "logout_dialog", {
+        ["hyprliquid:vdf_map_mode"]          = 2,
+        ["hyprliquid:vdf_map_update_policy"] = "once",
+    })
+    glass_layer("fuzzel", "launcher")
 end
+
+-- Values set on the Appearance / Input pages of Glass Settings (loaded last so they win).
+pcall(require, "glass_overrides")

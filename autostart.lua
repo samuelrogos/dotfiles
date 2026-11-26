@@ -1,9 +1,15 @@
 -- Autostart applications for Hyprland
 hl.on("hyprland.start", function()
+    hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
     hl.exec_cmd("waybar")
     hl.exec_cmd("mako")
     hl.exec_cmd("hypridle")
     hl.exec_cmd("com.github.wwmm.easyeffects")
+    -- Polkit agent (starts whichever is installed if not already running via systemd)
+    hl.exec_cmd([[pgrep -f '[p]olkit.*agent|[h]yprpolkitagent' >/dev/null || if [ -x /usr/lib/hyprpolkitagent ]; then exec /usr/lib/hyprpolkitagent; elif command -v hyprpolkitagent >/dev/null; then exec hyprpolkitagent; elif [ -x /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 ]; then exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1; fi]])
+    -- Clipboard persistence
+    hl.exec_cmd("command -v cliphist >/dev/null && wl-paste --type text --watch cliphist store")
+    hl.exec_cmd("command -v cliphist >/dev/null && wl-paste --type image --watch cliphist store")
 end)
 
 --cursor theme

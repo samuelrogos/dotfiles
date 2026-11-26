@@ -27,3 +27,22 @@ hl.monitor({
 
 -- Anything else you plug in later goes to the right at its preferred mode
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
+
+---------------------------
+---- WORKSPACES        ----
+---------------------------
+local workspace_monitors = {
+    { monitor = "HDMI-A-1", workspaces = { 1, 4, 7 } },
+    { monitor = "DP-2",     workspaces = { 2, 5, 8 } },
+    { monitor = "DP-1",     workspaces = { 3, 6, 9 } },
+}
+
+for _, entry in ipairs(workspace_monitors) do
+    for idx, ws in ipairs(entry.workspaces) do
+        hl.workspace_rule({
+            workspace = tostring(ws),
+            monitor   = entry.monitor,
+            default   = (idx == 1),
+        })
+    end
+end

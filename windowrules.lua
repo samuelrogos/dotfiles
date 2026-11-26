@@ -62,11 +62,13 @@ hl.window_rule({
     center = true,
 })
  
--- Firefox Picture-in-Picture: small, floating, bottom-right corner
+-- Firefox Picture-in-Picture: small, floating, pinned, bottom-right corner
 hl.window_rule({
     name  = "pip",
     match = { title = "^(Picture-in-Picture)$" },
     float = true,
+    pin   = true,
+    keep_aspect_ratio = true,
     size  = { 480, 270 },
     move  = "monitor_w-window_w-20 monitor_h-window_h-20",
 })

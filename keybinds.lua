@@ -61,15 +61,14 @@ hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
 hl.bind(mainMod .. " + SHIFT + mouse_down", hl.dsp.window.move({ workspace = "e+1" }))
 hl.bind(mainMod .. " + SHIFT + mouse_up",   hl.dsp.window.move({ workspace = "e-1" }))
 
--- Music controls
 -- Music controls (Spotify first, any other player as fallback)
-hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl --player=spotify,%any -p 'spotify,%any' play-pause"), { locked = true })
-hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl --player=spotify,%any -p 'spotify,%any' next"),       { locked = true })
-hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl --player=spotify,%any -p 'spotify,%any' previous"),   { locked = true })
+hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl --player=spotify,%any play-pause"), { locked = true })
+hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl --player=spotify,%any next"),       { locked = true })
+hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl --player=spotify,%any previous"),   { locked = true })
 
 -- Volume
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true })
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),        { locked = true })
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),        { locked = true, repeating = true })
 hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),       { locked = true })
 
 -- Volume with SUPER + ALT + scroll (SUPER + scroll is already workspaces)
@@ -80,12 +79,8 @@ hl.bind(mainMod .. " + ALT + mouse_down", hl.dsp.exec_cmd("wpctl set-volume @DEF
 hl.bind(mainMod .. " + CTRL + mouse_up",   hl.dsp.exec_cmd("~/.config/waybar/scripts/brightness.sh up"))
 hl.bind(mainMod .. " + CTRL + mouse_down", hl.dsp.exec_cmd("~/.config/waybar/scripts/brightness.sh down"))
 
--- Tap Super (under 0.5 s) to toggle fuzzel; holding it longer does nothing
-local tapToken = 0
-local heldLong = false
-
--- Tap Super alone to toggle fuzzel.
--- Nothing happens if Super is held > 0.5 s, or if another key was pressed while it was down.
+-- Tap Super alone (under 150 ms) to toggle the launcher.
+-- Nothing happens if Super is held longer, or if another key was pressed while it was down.
 local tapToken  = 0
 local superDown = false
 local heldLong  = false
@@ -118,22 +113,23 @@ end, { transparent = true, non_consuming = true })
 hl.bind("SUPER + SUPER_L", function()
     tapToken = tapToken + 1          -- cancels the pending timer
     if superDown and not heldLong and not comboUsed then
-        hl.dispatch(hl.dsp.exec_cmd("pkill fuzzel || fuzzel"))
+        hl.dispatch(hl.dsp.exec_cmd("pkill " .. launcher .. " || " .. launcher))
     end
     superDown, heldLong, comboUsed = false, false, false
 end, { release = true, transparent = true, non_consuming = true })
 
---Screen capture
+-- Screen capture
 -- Dark dim over the screen, clear selection, mauve outline
 local sel = "slurp -b 00000066 -c cba6f7ff -s 00000000 -w 2"
 
 -- Drag to select, save to ~/Pictures/Screenshots AND copy
 hl.bind(mainMod .. " + S", hl.dsp.exec_cmd(
     'mkdir -p ~/Pictures/Screenshots && f=~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png'
-    .. ' && grim -g "$(' .. sel .. ')" "$f" && wl-copy --type image/png < "$f"'))
+    .. ' && g=$(' .. sel .. ') && grim -g "$g" "$f" && wl-copy --type image/png < "$f"'))
 
 -- Whole focused monitor to the clipboard
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("grim - | wl-copy --type image/png"))
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd(
+    [[grim -o "$(hyprctl monitors -j | jq -r '.[] | select(.focused) | .name')" - | wl-copy --type image/png]]))
 
 --session
 hl.bind("SUPER + X", hl.dsp.exec_cmd(

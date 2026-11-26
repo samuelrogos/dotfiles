@@ -35,7 +35,13 @@ def kind_of(path: str) -> Optional[str]:
     return None
 
 
-def mpv_options(kind: str, fit: str, hwdec: bool) -> str:
+def ipc_socket(output: str, runtime_dir: Optional[Path] = None) -> Path:
+    """Per-output mpvpaper JSON IPC socket path (used by lock.sh for live wallpaper frames)."""
+    base = runtime_dir if runtime_dir is not None else paths.runtime_dir()
+    return base / f"glass-mpvpaper-{_safe(output)}.sock"
+
+
+def mpv_options(kind: str, fit: str, hwdec: bool, ipc_path: Optional[str] = None) -> str:
     """The string handed to `mpvpaper -o`."""
     parts = ["no-audio"]
     if kind == "video":
@@ -48,6 +54,8 @@ def mpv_options(kind: str, fit: str, hwdec: bool) -> str:
         parts.append("panscan=1.0")
     elif fit == "stretch":
         parts.append("no-keepaspect")
+    if ipc_path:
+        parts.append(f"input-ipc-server={ipc_path}")
     return " ".join(parts)
 
 
@@ -60,7 +68,7 @@ class Plan:
     pause: bool               # should the fullscreen watcher run?
 
 
-def plan(wp: dict, outputs: Iterable[str], tools: Optional[set[str]] = None) -> Plan:
+def plan(wp: dict, outputs: Iterable[str], tools: Optional[set[str]] = None, ipc_dir: Optional[Path] = None) -> Plan:
     path = os.path.expanduser(str(wp.get("path") or ""))
     outputs = list(outputs)
     if not path:
@@ -83,8 +91,16 @@ def plan(wp: dict, outputs: Iterable[str], tools: Optional[set[str]] = None) -> 
         argvs = [["swaybg", "-o", out, "-i", path, "-m", mode] for out in outputs]
     elif "mpvpaper" in tools:
         backend = "mpvpaper"
-        opts = mpv_options(kind, fit, hwdec)
-        argvs = [["mpvpaper", "-o", opts, out, path] for out in outputs]
+        argvs = [
+            [
+                "mpvpaper",
+                "-o",
+                mpv_options(kind, fit, hwdec, str(ipc_socket(out, ipc_dir)) if ipc_dir is not None else None),
+                out,
+                path,
+            ]
+            for out in outputs
+        ]
     else:
         need = "mpvpaper" if kind == "video" else "swaybg (or mpvpaper)"
         raise WallpaperError(f"{need} is not installed.")
@@ -265,14 +281,20 @@ def detect_outputs(cfg: Optional[dict] = None, retries: int = 1, delay: float = 
 def apply(wp: dict, outputs: Iterable[str], settle: Optional[float] = None) -> ApplyResult:
     """Start the new wallpaper, and only once it is up retire the old one (no flicker).
     If the new one dies immediately the old wallpaper is left alone."""
+    rt = paths.runtime_dir()
     try:
-        pl = plan(wp, outputs)
+        pl = plan(wp, outputs, ipc_dir=rt)
     except WallpaperError as exc:
         return ApplyResult(False, str(exc))
 
     old = running()
     launched: list[tuple] = []
     for argv, out in zip(pl.argvs, pl.outputs):
+        if pl.backend == "mpvpaper":
+            try:
+                ipc_socket(out, rt).unlink()
+            except OSError:
+                pass
         log = paths.cache_dir() / f"wallpaper-{_safe(out)}.log"
         try:
             child = proc.spawn_detached(argv, log=log)

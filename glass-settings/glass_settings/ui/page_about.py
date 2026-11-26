@@ -146,7 +146,7 @@ class AboutPage(Page):
         else:
             if lg.get("rules"):
                 set_chip(self.rules_chip, "Installed", "ok")
-                self.rules_sub.set_text("Float, size, centre and glass settings for this window (glass_settings.lua).")
+                self.rules_sub.set_text("Float, size, centre and glass settings for this window.")
             else:
                 set_chip(self.rules_chip, "Not installed", "warn")
                 self.rules_sub.set_text("Run glass-settings --setup-hyprland, or the installer, to add them.")
