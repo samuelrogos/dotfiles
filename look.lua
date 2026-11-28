@@ -185,5 +185,6 @@ if hl.plugin.hyprliquid then
     })
 end
 
--- Values set on the Appearance / Input pages of Glass Settings (loaded last so they win).
+-- Values set on the Appearance / Input / Waybar pages of Glass Settings (loaded last so they win).
 pcall(require, "glass_overrides")
+pcall(require, "glass_waybar")

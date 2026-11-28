@@ -21,10 +21,11 @@ from .page_shortcuts import ShortcutsPage
 from .page_bluetooth import BluetoothPage
 from .page_sound import SoundPage
 from .page_wallpaper import WallpaperPage
+from .page_waybar import WaybarPage
 from .page_wifi import WifiPage
 from .widgets import CENTER, H, V, Toaster, box, icon, label, margins
 
-PAGE_CLASSES = (WifiPage, BluetoothPage, SoundPage, WallpaperPage, AppearancePage, InputPage, PowerPage, ShortcutsPage, AboutPage)
+PAGE_CLASSES = (WifiPage, BluetoothPage, SoundPage, WallpaperPage, AppearancePage, WaybarPage, InputPage, PowerPage, ShortcutsPage, AboutPage)
 MIN_GTK = (4, 10)   # Gtk.FileDialog
 
 _style_installed = False

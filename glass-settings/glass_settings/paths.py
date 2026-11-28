@@ -43,6 +43,14 @@ def hypr_dir() -> Path:
     return _xdg("XDG_CONFIG_HOME", ".config") / "hypr"
 
 
+def waybar_dir() -> Path:
+    """The directory holding Waybar's config.jsonc and style.css (override with GLASS_WAYBAR_DIR)."""
+    override = os.environ.get("GLASS_WAYBAR_DIR")
+    if override:
+        return Path(override)
+    return _xdg("XDG_CONFIG_HOME", ".config") / "waybar"
+
+
 def runtime_dir() -> Path:
     """Per-user runtime dir for pid/lock files."""
     value = os.environ.get("XDG_RUNTIME_DIR")

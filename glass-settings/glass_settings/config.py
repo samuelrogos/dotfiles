@@ -20,6 +20,7 @@ DEFAULTS: dict[str, Any] = {
     },
     "last_monitors": [],
     "hypr": {},                     # overrides written to glass_overrides.lua (see overrides.py)
+    "waybar": {},                   # look overrides written to ~/.config/waybar/glass-waybar.css (see waybar.py)
 }
 
 MAX_RECENT = 8
