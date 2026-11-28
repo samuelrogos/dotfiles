@@ -169,6 +169,9 @@ if hl.plugin.hyprliquid then
     glass_layer("eww-player", "media-popup", {
         ["hyprliquid:tint_color"] = GLASS_TINT,
     })
+    glass_layer("eww-notifications", "notif-popup", {
+        ["hyprliquid:tint_color"] = GLASS_TINT,
+    })
     glass_layer("wlogout", "logout_dialog", {
         ["hyprliquid:vdf_map_mode"]          = 2,
         ["hyprliquid:vdf_map_update_policy"] = "once",
