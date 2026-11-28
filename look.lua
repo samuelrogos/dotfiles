@@ -174,6 +174,12 @@ if hl.plugin.hyprliquid then
         ["hyprliquid:vdf_map_update_policy"] = "once",
     })
     glass_layer("fuzzel", "launcher")
+    glass_layer("mako", "notifications", {
+        ["hyprliquid:tint_color"]            = GLASS_TINT,
+        ["hyprliquid:corner_radius"]         = 18,
+        ["hyprliquid:vdf_map_mode"]          = 2,
+        ["hyprliquid:vdf_map_update_policy"] = "onchange",
+    })
 end
 
 -- Values set on the Appearance / Input pages of Glass Settings (loaded last so they win).
