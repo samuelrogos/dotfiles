@@ -103,3 +103,11 @@ hl.layer_rule({
     blur  = true,
     ignore_alpha = 0.2,
 })
+
+-- Cyberpunk 2077
+hl.window_rule({
+  name = "cyberpunk-fullscreen",
+  match = { title = "^(Cyberpunk 2077).*$" },
+  center = true,
+  fullscreen = true,
+})
