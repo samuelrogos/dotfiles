@@ -70,33 +70,64 @@ hl.config({
 ---------------------------
 ---- CURVES            ----
 ---------------------------
-hl.curve("smooth",         { type = "bezier", points = { {0.05, 0.9},  {0.1, 1.05} } })  -- slight overshoot
-hl.curve("easeOutQuint",   { type = "bezier", points = { {0.23, 1},    {0.32, 1}   } })
-hl.curve("easeInOutCubic", { type = "bezier", points = { {0.65, 0.05}, {0.36, 1}   } })
+-- Clean deceleration curves with no overshoot or bounce
+hl.curve("cleanOut",       { type = "bezier", points = { {0.16, 1},    {0.3, 1}    } })  -- smooth exponential ease-out
+hl.curve("cleanInOut",     { type = "bezier", points = { {0.25, 0.1},  {0.25, 1}   } })  -- smooth ease for fades & focus changes
+hl.curve("snappy",         { type = "bezier", points = { {0.2, 0.9},   {0.2, 1}    } })  -- crisp ease-out for closing/hiding
+hl.curve("gentle",         { type = "bezier", points = { {0.22, 1},    {0.36, 1}   } })  -- soft quintic ease-out
 hl.curve("linear",         { type = "bezier", points = { {0, 0},       {1, 1}      } })
-hl.curve("quick",          { type = "bezier", points = { {0.15, 0},    {0.1, 1}    } })
- 
+
 ---------------------------
 ---- ANIMATIONS        ----
 ---------------------------
--- speed is in deciseconds: 4 = 400 ms. Unset leaves inherit from their parent.
-hl.animation({ leaf = "global",     enabled = true, speed = 10,  bezier = "default" })
- 
--- Windows pop in with a little bounce and shrink away on close
-hl.animation({ leaf = "windowsIn",  enabled = true, speed = 4,   bezier = "smooth",       style = "popin 85%" })
-hl.animation({ leaf = "windowsOut", enabled = true, speed = 3,   bezier = "easeOutQuint", style = "popin 85%" })
-hl.animation({ leaf = "windowsMove",enabled = true, speed = 4,   bezier = "easeOutQuint" })   -- dwindle re-tiling, dragging, resizing
- 
--- Borders and fades
-hl.animation({ leaf = "border",     enabled = true, speed = 6,   bezier = "easeOutQuint" })
-hl.animation({ leaf = "fade",       enabled = true, speed = 3,   bezier = "quick" })
- 
--- Bars, launchers, notifications
-hl.animation({ leaf = "layers",     enabled = true, speed = 4,   bezier = "easeOutQuint", style = "fade" })
- 
--- Workspaces: kept very short so scrolling through them feels instant.
--- Set enabled = false for no animation at all.
-hl.animation({ leaf = "workspaces", enabled = true, speed = 1.5, bezier = "easeOutQuint", style = "fade" })
+-- speed is in deciseconds: 3 = 300 ms. Unset leaves inherit from their parent.
+hl.animation({ leaf = "global",           enabled = true,  speed = 3.5, bezier = "cleanOut" })
+
+-- Windows: smooth open/close, maximizing/unmaximizing, fullscreen, tiling & resizing
+hl.animation({ leaf = "windows",          enabled = true,  speed = 3.0, bezier = "cleanOut" })
+hl.animation({ leaf = "windowsIn",        enabled = true,  speed = 3.0, bezier = "cleanOut",   style = "popin 90%" })
+hl.animation({ leaf = "windowsOut",       enabled = true,  speed = 2.4, bezier = "snappy",     style = "popin 90%" })
+hl.animation({ leaf = "windowsMove",      enabled = true,  speed = 3.5, bezier = "cleanOut" })
+
+-- Window focus changes, fades & borders (no extra spinning or shadow effects)
+hl.animation({ leaf = "fade",             enabled = true,  speed = 2.5, bezier = "cleanInOut" })
+hl.animation({ leaf = "fadeIn",           enabled = true,  speed = 2.5, bezier = "cleanInOut" })
+hl.animation({ leaf = "fadeOut",          enabled = true,  speed = 2.0, bezier = "cleanInOut" })
+hl.animation({ leaf = "fadeSwitch",       enabled = true,  speed = 2.5, bezier = "cleanInOut" })
+hl.animation({ leaf = "fadeDim",          enabled = true,  speed = 2.5, bezier = "cleanInOut" })
+hl.animation({ leaf = "fadeShadow",       enabled = false })
+hl.animation({ leaf = "border",           enabled = true,  speed = 3.0, bezier = "cleanOut" })
+hl.animation({ leaf = "borderangle",      enabled = false })
+
+-- Workspaces & minimized/scratchpad special workspace
+hl.animation({ leaf = "workspaces",       enabled = true,  speed = 2.8, bezier = "cleanOut",   style = "slide" })
+hl.animation({ leaf = "specialWorkspace", enabled = true,  speed = 3.0, bezier = "cleanOut",   style = "slidevert" })
+
+-- Bars, launchers, notifications & popups
+hl.animation({ leaf = "layers",           enabled = true,  speed = 2.8, bezier = "cleanOut",   style = "fade" })
+hl.animation({ leaf = "layersIn",         enabled = true,  speed = 2.8, bezier = "cleanOut" })
+hl.animation({ leaf = "layersOut",        enabled = true,  speed = 2.2, bezier = "snappy" })
+hl.animation({ leaf = "fadeLayersIn",     enabled = true,  speed = 2.4, bezier = "cleanInOut" })
+hl.animation({ leaf = "fadeLayersOut",    enabled = true,  speed = 1.9, bezier = "cleanInOut" })
+
+-- Waybar slides up to hide and slides down to show (follows top/bottom edge anchor)
+hl.layer_rule({
+    name      = "waybar-animation",
+    match     = { namespace = "waybar" },
+    animation = "slide",
+})
+
+-- Fullscreen / maximized windows slide on close; floating windows pop in/out
+hl.window_rule({
+    name      = "anim-fullscreen-window",
+    match     = { fullscreen = true },
+    animation = "slide",
+})
+hl.window_rule({
+    name      = "anim-floating-window",
+    match     = { float = true, fullscreen = false },
+    animation = "popin 90%",
+})
 
 
 
@@ -185,6 +216,7 @@ if hl.plugin.hyprliquid then
     })
 end
 
--- Values set on the Appearance / Input / Waybar pages of Glass Settings (loaded last so they win).
+-- Values set on the Appearance / Animations / Input / Waybar pages of Glass Settings (loaded last so they win).
 pcall(require, "glass_overrides")
 pcall(require, "glass_waybar")
+pcall(require, "glass_animations")

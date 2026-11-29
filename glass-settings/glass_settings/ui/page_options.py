@@ -168,7 +168,7 @@ class AppearancePage(OptionsPage):
         ("Layout", ("general:gaps_in", "general:gaps_out", "general:border_size", "decoration:rounding")),
         ("Transparency", ("decoration:active_opacity", "decoration:inactive_opacity")),
         ("Effects", ("decoration:blur:enabled", "decoration:blur:size", "decoration:blur:passes",
-                     "decoration:shadow:enabled", "animations:enabled")),
+                     "decoration:shadow:enabled")),
     )
 
 

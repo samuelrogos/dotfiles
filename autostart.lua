@@ -1,7 +1,7 @@
 -- Autostart applications for Hyprland
 hl.on("hyprland.start", function()
     hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
-    hl.exec_cmd("waybar")
+    hl.exec_cmd("~/.config/hypr/scripts/waybar-fullscreen.sh")
     hl.exec_cmd("mako")
     hl.exec_cmd("~/.config/hypr/scripts/mako-output.sh")
     hl.exec_cmd("hypridle")
@@ -18,6 +18,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("hyprctl setcursor Colloid-Dracula-cursors-dark 40")
     hl.exec_cmd("gsettings set org.gnome.desktop.interface cursor-theme 'Colloid-Dracula-cursors-dark'")
     hl.exec_cmd("gsettings set org.gnome.desktop.interface cursor-size 40")
+    hl.exec_cmd("gsettings set org.gnome.desktop.interface icon-theme 'Glass-Dark'")
 end)
 
 -- Wallpaper
@@ -38,9 +39,15 @@ end)
 -- Eww daemon
 hl.on("hyprland.start", function()
     hl.exec_cmd("eww daemon")
+    hl.exec_cmd("~/.config/hypr/scripts/player-fullscreen.sh")
 end)
 
 -- Hyprglass plugin
 hl.on("hyprland.start", function()
     hl.exec_cmd("hyprctl plugin load /usr/lib/libhyprliquid.so")
+end)
+
+-- Primary monitor for XWayland
+hl.on("hyprland.start", function()
+    hl.exec_cmd("xrandr --output DP-2 --primary")
 end)

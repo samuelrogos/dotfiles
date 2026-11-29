@@ -15,6 +15,7 @@ from .. import APP_ID, APP_NAME, paths
 from . import style
 from .page import Page
 from .page_about import AboutPage
+from .page_animations import AnimationsPage
 from .page_options import AppearancePage, InputPage
 from .page_power import PowerPage
 from .page_shortcuts import ShortcutsPage
@@ -25,7 +26,7 @@ from .page_waybar import WaybarPage
 from .page_wifi import WifiPage
 from .widgets import CENTER, H, V, Toaster, box, icon, label, margins
 
-PAGE_CLASSES = (WifiPage, BluetoothPage, SoundPage, WallpaperPage, AppearancePage, WaybarPage, InputPage, PowerPage, ShortcutsPage, AboutPage)
+PAGE_CLASSES = (WifiPage, BluetoothPage, SoundPage, WallpaperPage, AppearancePage, AnimationsPage, WaybarPage, InputPage, PowerPage, ShortcutsPage, AboutPage)
 MIN_GTK = (4, 10)   # Gtk.FileDialog
 
 _style_installed = False

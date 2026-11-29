@@ -170,6 +170,9 @@ PY
 
 capture_wallpaper
 
+# Ensure liquid-glass sheen textures and fallback media assets are cached before hyprlock starts
+bash "$HOME/.config/hypr/scripts/hyprlock-media.sh" init >/dev/null 2>&1
+
 # Turn monitors off after SCREEN_OFF_SECONDS while locked (0 = never).
 # Cancels the timer cleanly as soon as hyprlock exits (no race on quick re-lock).
 if [ "${SCREEN_OFF_SECONDS:-0}" -gt 0 ]; then

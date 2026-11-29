@@ -32,6 +32,7 @@ TILES = {
     "sound": ("#fdc9a6", "#ee8d63"),
     "wallpaper": ("#dfc6fb", "#b084ee"),
     "appearance": ("#f9e2af", "#e0b25a"),
+    "animations": ("#b8c0ff", "#7b88f5"),
     "waybar": ("#89dceb", "#4fa8c9"),
     "input": ("#a6e3a1", "#5fbf74"),
     "power": ("#94e2d5", "#4eb8a9"),
@@ -62,7 +63,7 @@ CSS = Template(
 window.glass-window {
   background: transparent;
   color: $text;
-  font-family: "Inter", "SF Pro Text", "Noto Sans", "Cantarell", sans-serif;
+  font-family: "SF Pro Text", "SF Pro Display", "Inter", "Noto Sans", "Cantarell", sans-serif;
   font-size: 14px;
 }
 
@@ -120,6 +121,7 @@ list.nav > row:focus-visible { outline: 2px solid rgba($blue_rgb, 0.65); outline
 .tile-sound     { background-image: linear-gradient(180deg, $tile_sound_top, $tile_sound_bottom); }
 .tile-wallpaper { background-image: linear-gradient(180deg, $tile_wallpaper_top, $tile_wallpaper_bottom); }
 .tile-appearance { background-image: linear-gradient(180deg, $tile_appearance_top, $tile_appearance_bottom); }
+.tile-animations { background-image: linear-gradient(180deg, $tile_animations_top, $tile_animations_bottom); }
 .tile-waybar    { background-image: linear-gradient(180deg, $tile_waybar_top, $tile_waybar_bottom); }
 .tile-input     { background-image: linear-gradient(180deg, $tile_input_top, $tile_input_bottom); }
 .tile-power     { background-image: linear-gradient(180deg, $tile_power_top, $tile_power_bottom); }

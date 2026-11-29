@@ -393,6 +393,13 @@ def reload_waybar(restart: bool = True) -> proc.Result:
         res = proc.run(["pkill", "-SIGUSR2", "-x", "waybar"], timeout=4)
         if res.ok:
             return res
+    launcher = paths.hypr_dir() / "scripts" / "waybar-fullscreen.sh"
+    if launcher.is_file() and os.access(launcher, os.X_OK):
+        try:
+            proc.spawn_detached([str(launcher), "--restart"])
+        except OSError as exc:
+            return proc.Result(1, "", f"Couldn't restart waybar: {exc}")
+        return proc.Result(0, "", "")
     proc.run(["pkill", "-x", "waybar"], timeout=4)
     # Give the old layer surface a brief moment to close before spawning the new one
     for _ in range(10):
@@ -451,6 +458,10 @@ def apply(values: dict[str, Any] | None, reload: bool = True) -> proc.Result:
     cfg = config.load()
     cfg["waybar"] = {} if resetting else clean
     config.save(cfg)
+
+    from . import animations
+    if animations.sync_waybar_position(clean["position"]):
+        lua_changed = True
 
     if not reload:
         return proc.Result(0, "", "")
