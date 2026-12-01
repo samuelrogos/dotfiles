@@ -50,7 +50,6 @@ hl.config({
         disable_hyprland_logo   = true, -- If true disables the random hyprland logo / anime girl background. :(
         key_press_enables_dpms  = true,
         mouse_move_enables_dpms = true,
-        vrr                     = 2,    -- Fullscreen-only Variable Refresh Rate
     },
  
     animations = {
